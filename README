@@ -42,18 +42,27 @@ make ADW_GTK3_DIR=/usr/share/themes
 make install PREFIX="$HOME/.local"
 #+end_src
 
-Packagers may set ~DESTDIR~, ~PREFIX~, and ~THEMEDIR~.
+Packagers may set ~DESTDIR~, ~PREFIX~, ~THEMEDIR~, and ~DATADIR~.
 
 ** Usage
 
 *** GTK 4 / libadwaita
 
-Link ~Modus-Operandi/gtk-4.0/gtk.css~ to ~~/.config/gtk-4.0/gtk.css~.  It
-includes ~@media (prefers-color-scheme: dark)~ rules so libadwaita applications
-switch automatically between ~Modus-Operandi~ and ~Modus-Vivendi~ with GNOME's
-Dark Style toggle.  Use ~Modus-Vivendi/gtk-4.0/gtk.css~ instead to force dark.
+Link ~share/modus-gtk-theme/gtk-4.0/gtk.css~ (and ~gtk-dark.css~) to
+~~/.config/gtk-4.0/~.  It defines libadwaita CSS variables and GTK 4 named
+colors without replacing libadwaita widget rules, and includes
+~@media (prefers-color-scheme: dark)~ so applications switch automatically
+between ~Modus-Operandi~ and ~Modus-Vivendi~ with GNOME's Dark Style toggle.
+Use ~share/modus-gtk-theme/gtk-4.0/gtk-dark.css~ as ~~/.config/gtk-4.0/gtk.css~
+instead to force dark.
 
-*** GTK 3
+Do *not* link ~share/themes/Modus-*/gtk-4.0/gtk.css~ (or Home Manager's
+~gtk.gtk4.theme~) into ~~/.config/gtk-4.0/~; those standalone themes import
+GTK 4's built-in ~Default~ stylesheet for plain GTK 4 applications that do not
+use libadwaita (such as Chromium/Chrome), which would conflict with libadwaita
+widget styles if loaded as a user override.
+
+*** GTK 3 and plain GTK 4
 
 Select ~Modus-Operandi~ or ~Modus-Vivendi~ in GNOME Tweaks or via ~gsettings~:
 
@@ -63,7 +72,8 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Modus-Operandi'
 
 To switch GTK 3 themes automatically with GNOME's Dark Style toggle, use
 [[https://extensions.gnome.org/extension/2236/][Night Theme Switcher]] with
-~Modus-Operandi~ (day) and ~Modus-Vivendi~ (night).
+~Modus-Operandi~ (day) and ~Modus-Vivendi~ (night).  Plain GTK 4 applications
+using ~Modus-Operandi~ also follow ~prefers-color-scheme: dark~ automatically.
 
 ** License
 

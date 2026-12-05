@@ -1,0 +1,74 @@
+# README --- modus-gtk-theme README -*- coding: utf-8; mode: org; -*-
+
+#+startup: noindent
+
+* modus-gtk-theme
+
+GTK 4 (libadwaita) and GTK 3 themes based on the
+[[https://protesilaos.com/emacs/modus-themes][Modus Themes]] Standard palettes:
+~Modus-Operandi~ (light) and ~Modus-Vivendi~ (dark), preserving native
+libadwaita styling.
+
+** Installation
+
+*** Nix
+
+Add the flake input and apply ~overlays.default~ to get ~pkgs.modus-gtk-theme~,
+built against your Nixpkgs ~adw-gtk3~:
+
+#+begin_src nix
+{
+  inputs = {
+    modus-gtk-theme = {
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+
+      url = "git+https://github.com/modus-desktop/modus-gtk-theme.git";
+    };
+  };
+}
+#+end_src
+
+*** Make
+
+Requires GNU Make, Dart Sass (~sass~), and an installed ~adw-gtk3~ theme
+directory (~ADW_GTK3_DIR~, default ~/usr/share/themes~):
+
+#+begin_src sh
+make ADW_GTK3_DIR=/usr/share/themes
+make install PREFIX="$HOME/.local"
+#+end_src
+
+Packagers may set ~DESTDIR~, ~PREFIX~, and ~THEMEDIR~.
+
+** Usage
+
+*** GTK 4 / libadwaita
+
+Link ~Modus-Operandi/gtk-4.0/gtk.css~ to ~~/.config/gtk-4.0/gtk.css~.  It
+includes ~@media (prefers-color-scheme: dark)~ rules so libadwaita applications
+switch automatically between ~Modus-Operandi~ and ~Modus-Vivendi~ with GNOME's
+Dark Style toggle.  Use ~Modus-Vivendi/gtk-4.0/gtk.css~ instead to force dark.
+
+*** GTK 3
+
+Select ~Modus-Operandi~ or ~Modus-Vivendi~ in GNOME Tweaks or via ~gsettings~:
+
+#+begin_src sh
+gsettings set org.gnome.desktop.interface gtk-theme 'Modus-Operandi'
+#+end_src
+
+To switch GTK 3 themes automatically with GNOME's Dark Style toggle, use
+[[https://extensions.gnome.org/extension/2236/][Night Theme Switcher]] with
+~Modus-Operandi~ (day) and ~Modus-Vivendi~ (night).
+
+** License
+
+The modus-gtk-theme source code is free software: you can redistribute it
+and/or modify it under the terms of the MIT License.  See
+[[file:COPYING][COPYING]] for the software license text.
+
+# README ends here

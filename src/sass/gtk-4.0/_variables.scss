@@ -1,0 +1,74 @@
+// Libadwaita 1.x CSS custom properties
+@use 'sass:map';
+
+@mixin root-variables($p) {
+  $vars: (
+    '--accent-blue': 'blue',
+    '--accent-teal': 'teal',
+    '--accent-green': 'green',
+    '--accent-yellow': 'yellow',
+    '--accent-orange': 'orange',
+    '--accent-red': 'red',
+    '--accent-pink': 'pink',
+    '--accent-purple': 'purple',
+    '--accent-slate': 'slate',
+    '--accent-bg-color': 'accent-bg',
+    '--accent-fg-color': 'accent-fg',
+    '--accent-color': 'accent-text',
+    '--destructive-bg-color': 'destructive-bg',
+    '--destructive-fg-color': 'destructive-fg',
+    '--destructive-color': 'destructive-text',
+    '--success-bg-color': 'success-bg',
+    '--success-fg-color': 'success-fg',
+    '--success-color': 'success-text',
+    '--warning-bg-color': 'warning-bg',
+    '--warning-fg-color': 'warning-fg',
+    '--warning-color': 'warning-text',
+    '--error-bg-color': 'error-bg',
+    '--error-fg-color': 'error-fg',
+    '--error-color': 'error-text',
+    '--window-bg-color': 'window-bg',
+    '--window-fg-color': 'fg-main',
+    '--view-bg-color': 'view-bg',
+    '--view-fg-color': 'fg-main',
+    '--headerbar-bg-color': 'headerbar-bg',
+    '--headerbar-fg-color': 'fg-main',
+    '--headerbar-border-color': 'headerbar-border',
+    '--headerbar-shade-color': 'headerbar-shade',
+    '--headerbar-darker-shade-color': 'headerbar-darker-shade',
+    '--sidebar-bg-color': 'sidebar-bg',
+    '--sidebar-fg-color': 'fg-main',
+    '--sidebar-backdrop-color': 'sidebar-backdrop',
+    '--sidebar-border-color': 'sidebar-border',
+    '--sidebar-shade-color': 'sidebar-shade',
+    '--secondary-sidebar-bg-color': 'secondary-sidebar-bg',
+    '--secondary-sidebar-fg-color': 'fg-main',
+    '--secondary-sidebar-backdrop-color': 'secondary-sidebar-backdrop',
+    '--secondary-sidebar-border-color': 'sidebar-border',
+    '--secondary-sidebar-shade-color': 'sidebar-shade',
+    '--card-bg-color': 'card-bg',
+    '--card-fg-color': 'fg-main',
+    '--card-shade-color': 'card-shade',
+    '--dialog-bg-color': 'dialog-bg',
+    '--dialog-fg-color': 'fg-main',
+    '--popover-bg-color': 'popover-bg',
+    '--popover-fg-color': 'fg-main',
+    '--popover-shade-color': 'popover-shade',
+    '--thumbnail-bg-color': 'thumbnail-bg',
+    '--thumbnail-fg-color': 'fg-main',
+    '--shade-color': 'shade',
+    '--scrollbar-outline-color': 'scrollbar-outline',
+    '--active-toggle-bg-color': 'active-toggle-bg',
+    '--active-toggle-fg-color': 'fg-main',
+    '--overview-bg-color': 'overview-bg',
+    '--overview-fg-color': 'fg-main',
+  );
+
+  :root {
+    @each $var, $key in $vars {
+      #{$var}: #{'' + map.get($p, $key)};
+    }
+
+    --headerbar-backdrop-color: var(--window-bg-color);
+  }
+}

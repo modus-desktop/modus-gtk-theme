@@ -1,0 +1,59 @@
+// Shared named color emission for GTK 4 / libadwaita compatibility
+@use 'sass:map';
+
+@mixin define-colors($p) {
+  $direct: (
+    'accent_bg_color': 'accent-bg',
+    'accent_fg_color': 'accent-fg',
+    'accent_color': 'accent-text',
+    'destructive_bg_color': 'destructive-bg',
+    'destructive_fg_color': 'destructive-fg',
+    'destructive_color': 'destructive-text',
+    'success_bg_color': 'success-bg',
+    'success_fg_color': 'success-fg',
+    'success_color': 'success-text',
+    'warning_bg_color': 'warning-bg',
+    'warning_fg_color': 'warning-fg',
+    'warning_color': 'warning-text',
+    'error_bg_color': 'error-bg',
+    'error_fg_color': 'error-fg',
+    'error_color': 'error-text',
+    'window_bg_color': 'window-bg',
+    'window_fg_color': 'fg-main',
+    'view_bg_color': 'view-bg',
+    'view_fg_color': 'fg-main',
+    'headerbar_bg_color': 'headerbar-bg',
+    'headerbar_fg_color': 'fg-main',
+    'headerbar_border_color': 'headerbar-border',
+    'headerbar_shade_color': 'headerbar-shade',
+    'headerbar_darker_shade_color': 'headerbar-darker-shade',
+    'sidebar_bg_color': 'sidebar-bg',
+    'sidebar_fg_color': 'fg-main',
+    'sidebar_backdrop_color': 'sidebar-backdrop',
+    'sidebar_shade_color': 'sidebar-shade',
+    'sidebar_border_color': 'sidebar-border',
+    'secondary_sidebar_bg_color': 'secondary-sidebar-bg',
+    'secondary_sidebar_fg_color': 'fg-main',
+    'secondary_sidebar_backdrop_color': 'secondary-sidebar-backdrop',
+    'secondary_sidebar_shade_color': 'sidebar-shade',
+    'secondary_sidebar_border_color': 'sidebar-border',
+    'card_bg_color': 'card-bg',
+    'card_fg_color': 'fg-main',
+    'card_shade_color': 'card-shade',
+    'dialog_bg_color': 'dialog-bg',
+    'dialog_fg_color': 'fg-main',
+    'popover_bg_color': 'popover-bg',
+    'popover_fg_color': 'fg-main',
+    'popover_shade_color': 'popover-shade',
+    'thumbnail_bg_color': 'thumbnail-bg',
+    'thumbnail_fg_color': 'fg-main',
+    'shade_color': 'shade',
+    'scrollbar_outline_color': 'scrollbar-outline',
+  );
+
+  @each $name, $key in $direct {
+    @define-color #{$name} #{'' + map.get($p, $key)};
+  }
+
+  @define-color headerbar_backdrop_color @window_bg_color;
+}

@@ -1,0 +1,147 @@
+// Modus Themes Standard color palettes
+// Source: modus-themes (modus-operandi / modus-vivendi)
+
+$operandi: (
+  // Surfaces (Modus bg-main, bg-dim, bg-inactive, bg-active)
+  'bg-main': #ffffff,
+  'bg-dim': #f2f2f2,
+  'bg-inactive': #e0e0e0,
+  'bg-active': #c4c4c4,
+
+  // Foregrounds (Modus fg-main, fg-dim, fg-alt)
+  'fg-main': #000000,
+  'fg-dim': #595959,
+  'fg-alt': #193668,
+
+  // Borders (Modus border)
+  'border': #9f9f9f,
+
+  // Accent and palette hues (Modus blue, cyan, green, yellow, yellow-warmer,
+  // red, magenta, magenta-cooler)
+  'accent-bg': #0031a9,
+  'accent-fg': #ffffff,
+  'accent-text': #0031a9,
+  'accent-subtle': #ccdfff,
+  'blue': #0031a9,
+  'teal': #005e8b,
+  'green': #006800,
+  'yellow': #6f5500,
+  'orange': #884900,
+  'red': #a60000,
+  'pink': #721045,
+  'purple': #531ab6,
+  'slate': #595959,
+
+  // Status fills and foregrounds
+  'destructive-bg': #a60000,
+  'destructive-fg': #ffffff,
+  'destructive-text': #a60000,
+  'success-bg': #006800,
+  'success-fg': #ffffff,
+  'success-text': #006800,
+  'warning-bg': #6f5500,
+  'warning-fg': #ffffff,
+  'warning-text': #6f5500,
+  'error-bg': #a60000,
+  'error-fg': #ffffff,
+  'error-text': #a60000,
+
+  // Libadwaita native surface elevation (light)
+  'window-bg': #f2f2f2,
+  'view-bg': #ffffff,
+  'headerbar-bg': #ffffff,
+  'sidebar-bg': #e0e0e0,
+  'sidebar-backdrop': #ebebeb,
+  'secondary-sidebar-bg': #f2f2f2,
+  'secondary-sidebar-backdrop': #f7f7f7,
+  'card-bg': #ffffff,
+  'dialog-bg': #f2f2f2,
+  'popover-bg': #ffffff,
+  'thumbnail-bg': #ffffff,
+  'overview-bg': #f2f2f2,
+  'active-toggle-bg': #ffffff,
+  'headerbar-border': rgb(0 0 0 / 80%),
+  'headerbar-shade': rgb(0 0 0 / 12%),
+  'headerbar-darker-shade': rgb(0 0 0 / 12%),
+  'sidebar-shade': rgb(0 0 0 / 7%),
+  'sidebar-border': rgb(0 0 0 / 7%),
+  'card-shade': rgb(0 0 0 / 7%),
+  'popover-shade': rgb(0 0 0 / 7%),
+  'shade': rgb(0 0 0 / 7%),
+  'scrollbar-outline': #ffffff
+);
+
+$vivendi: (
+  // Surfaces (Modus bg-main, bg-dim, bg-inactive, bg-active)
+  'bg-main': #000000,
+  'bg-dim': #1e1e1e,
+  'bg-inactive': #303030,
+  'bg-active': #535353,
+
+  // Foregrounds (Modus fg-main, fg-dim, fg-alt)
+  'fg-main': #ffffff,
+  'fg-dim': #989898,
+  'fg-alt': #c6daff,
+
+  // Borders (Modus border)
+  'border': #646464,
+
+  // Accent and palette hues (Modus bg-blue-intense for filled accent,
+  // blue-warmer for standalone text/icon accent; cyan, green, yellow,
+  // yellow-warmer, red, magenta, magenta-cooler)
+  'accent-bg': #1640b0,
+  'accent-fg': #ffffff,
+  'accent-text': #79a8ff,
+  'accent-subtle': #242679,
+  'blue': #2fafff,
+  'teal': #00d3d0,
+  'green': #44bc44,
+  'yellow': #d0bc00,
+  'orange': #fec43f,
+  'red': #ff5f59,
+  'pink': #feacd0,
+  'purple': #b6a0ff,
+  'slate': #989898,
+
+  // Status fills and foregrounds
+  // Uses Modus bg-red-intense (#9d1f1f) / bg-green-intense (#2f822f) for
+  // filled white-text buttons and bright Vivendi hues for standalone text.
+  'destructive-bg': #9d1f1f,
+  'destructive-fg': #ffffff,
+  'destructive-text': #ff5f59,
+  'success-bg': #2f822f,
+  'success-fg': #ffffff,
+  'success-text': #44bc44,
+  'warning-bg': #d0bc00,
+  'warning-fg': #000000,
+  'warning-text': #d0bc00,
+  'error-bg': #9d1f1f,
+  'error-fg': #ffffff,
+  'error-text': #ff5f59,
+
+  // Libadwaita native surface elevation (dark)
+  // Translucent card-bg matches #1e1e1e on #000000 windows while staying
+  // elevated on #1e1e1e dialogs.
+  'window-bg': #000000,
+  'view-bg': #000000,
+  'headerbar-bg': #1e1e1e,
+  'sidebar-bg': #1e1e1e,
+  'sidebar-backdrop': #141414,
+  'secondary-sidebar-bg': #141414,
+  'secondary-sidebar-backdrop': #0d0d0d,
+  'card-bg': rgb(255 255 255 / 12%),
+  'dialog-bg': #1e1e1e,
+  'popover-bg': #1e1e1e,
+  'thumbnail-bg': #1e1e1e,
+  'overview-bg': #141414,
+  'active-toggle-bg': #303030,
+  'headerbar-border': #ffffff,
+  'headerbar-shade': rgb(0 0 0 / 36%),
+  'headerbar-darker-shade': rgb(0 0 0 / 90%),
+  'sidebar-shade': rgb(0 0 0 / 25%),
+  'sidebar-border': rgb(0 0 0 / 36%),
+  'card-shade': rgb(0 0 0 / 36%),
+  'popover-shade': rgb(0 0 0 / 25%),
+  'shade': rgb(0 0 0 / 25%),
+  'scrollbar-outline': rgb(0 0 0 / 95%)
+);

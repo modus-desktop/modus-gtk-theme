@@ -1,0 +1,13 @@
+// Modus-Operandi (light) GTK 4 / libadwaita stylesheet
+// Automatically switches to Modus-Vivendi under prefers-color-scheme: dark.
+@use '../sass/palette';
+@use '../sass/colors-public';
+@use '../sass/gtk-4.0/variables';
+
+@include colors-public.define-colors(palette.$operandi);
+@include variables.root-variables(palette.$operandi);
+
+@media (prefers-color-scheme: dark) {
+  @include colors-public.define-colors(palette.$vivendi);
+  @include variables.root-variables(palette.$vivendi);
+}

@@ -1,0 +1,7 @@
+// Modus-Vivendi (dark) GTK 4 / libadwaita stylesheet
+@use '../sass/palette';
+@use '../sass/colors-public';
+@use '../sass/gtk-4.0/variables';
+
+@include colors-public.define-colors(palette.$vivendi);
+@include variables.root-variables(palette.$vivendi);

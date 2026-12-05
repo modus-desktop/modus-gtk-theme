@@ -1,0 +1,5 @@
+// Modus-Vivendi (dark) GTK 3 color overlay on adw-gtk3-dark
+@use '../sass/palette';
+@use '../sass/gtk-3.0/colors';
+
+@include colors.define-gtk3-colors(palette.$vivendi);

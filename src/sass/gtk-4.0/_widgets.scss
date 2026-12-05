@@ -1,0 +1,372 @@
+// Standalone pure GTK 4 Modus widget color overrides over GTK 4 Default
+// Used only by share/themes/Modus-*/gtk-4.0/ (never by ~/.config/gtk-4.0/).
+@use 'sass:map';
+
+@mixin modus-vars($p) {
+  :root {
+    --modus-bg-dim: #{'' + map.get($p, 'bg-dim')};
+    --modus-bg-inactive: #{'' + map.get($p, 'bg-inactive')};
+    --modus-bg-active: #{'' + map.get($p, 'bg-active')};
+    --modus-fg-dim: #{'' + map.get($p, 'fg-dim')};
+    --modus-border-color: #{'' + map.get($p, 'border')};
+    --modus-accent-subtle: #{'' + map.get($p, 'accent-subtle')};
+  }
+}
+
+@mixin widget-styles() {
+  // Base surfaces
+  .background {
+    background-color: var(--window-bg-color);
+    color: var(--window-fg-color);
+  }
+
+  dnd {
+    color: var(--window-fg-color);
+  }
+
+  .view,
+  iconview,
+  textview > text {
+    background-color: var(--view-bg-color);
+    color: var(--view-fg-color);
+
+    &:disabled {
+      background-color: var(--modus-bg-dim);
+      color: var(--modus-fg-dim);
+    }
+  }
+
+  textview > text {
+    background-color: transparent;
+  }
+
+  textview > border {
+    background-color: var(--window-bg-color);
+  }
+
+  label:disabled {
+    color: var(--modus-fg-dim);
+  }
+
+  selection,
+  label > selection,
+  textview > text > selection,
+  entry > text > selection {
+    background-color: color-mix(in srgb, var(--view-fg-color) 18%, transparent);
+    color: var(--view-fg-color);
+
+    &:focus-within {
+      background-color: var(--modus-accent-subtle);
+      color: var(--view-fg-color);
+    }
+  }
+
+  rubberband,
+  .content-view > rubberband,
+  columnview.view > rubberband,
+  treeview.view > rubberband,
+  gridview > rubberband,
+  flowbox > rubberband {
+    background-color: color-mix(
+      in srgb,
+      var(--accent-bg-color) 20%,
+      transparent
+    );
+    border-color: var(--accent-bg-color);
+  }
+
+  // Headerbar and titlebar
+  .titlebar:not(headerbar),
+  headerbar {
+    background-color: var(--headerbar-bg-color);
+    background-image: none;
+    border-color: var(--modus-border-color);
+    color: var(--headerbar-fg-color);
+
+    &:backdrop {
+      background-color: var(--headerbar-backdrop-color);
+      background-image: none;
+      color: var(--modus-fg-dim);
+    }
+  }
+
+  // Entries and spinbuttons
+  entry,
+  spinbutton:not(.vertical),
+  spinbutton.vertical > text {
+    background-color: var(--view-bg-color);
+    border-color: var(--modus-border-color);
+    color: var(--view-fg-color);
+
+    &:focus-within {
+      border-color: var(--accent-bg-color);
+      outline-color: var(--accent-bg-color);
+    }
+
+    &:disabled {
+      background-color: var(--modus-bg-dim);
+      border-color: var(--modus-border-color);
+      color: var(--modus-fg-dim);
+    }
+
+    &.flat {
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
+
+  // Buttons
+  button,
+  notebook > header > tabs > arrow {
+    background-color: var(--modus-bg-inactive);
+    background-image: none;
+    border-color: var(--modus-border-color);
+    box-shadow: none;
+    color: var(--window-fg-color);
+    outline-color: var(--accent-bg-color);
+
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--modus-bg-inactive) 50%,
+        var(--modus-bg-active)
+      );
+      background-image: none;
+      border-color: var(--modus-border-color);
+      color: var(--window-fg-color);
+    }
+
+    &:active,
+    &:checked {
+      background-color: var(--modus-bg-active);
+      background-image: none;
+      border-color: var(--modus-border-color);
+      box-shadow: none;
+      color: var(--window-fg-color);
+    }
+
+    &:disabled {
+      background-color: var(--modus-bg-dim);
+      background-image: none;
+      border-color: var(--modus-border-color);
+      color: var(--modus-fg-dim);
+    }
+
+    &.flat {
+      background-color: transparent;
+      background-image: none;
+      border-color: transparent;
+      box-shadow: none;
+
+      &:hover {
+        background-color: var(--modus-bg-inactive);
+        border-color: transparent;
+      }
+
+      &:active,
+      &:checked {
+        background-color: var(--modus-bg-active);
+        border-color: transparent;
+      }
+
+      &:disabled {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--modus-fg-dim);
+      }
+    }
+
+    &.suggested-action {
+      background-color: var(--accent-bg-color);
+      background-image: none;
+      border-color: var(--accent-bg-color);
+      color: var(--accent-fg-color);
+
+      &:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--accent-bg-color) 88%,
+          var(--accent-fg-color)
+        );
+        background-image: none;
+        border-color: var(--accent-bg-color);
+        color: var(--accent-fg-color);
+      }
+
+      &:active,
+      &:checked {
+        background-color: color-mix(
+          in srgb,
+          var(--accent-bg-color) 80%,
+          var(--window-fg-color)
+        );
+        background-image: none;
+        border-color: var(--accent-bg-color);
+        color: var(--accent-fg-color);
+      }
+
+      &.flat {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--accent-color);
+      }
+    }
+
+    &.destructive-action {
+      background-color: var(--destructive-bg-color);
+      background-image: none;
+      border-color: var(--destructive-bg-color);
+      color: var(--destructive-fg-color);
+
+      &:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--destructive-bg-color) 88%,
+          var(--destructive-fg-color)
+        );
+        background-image: none;
+        border-color: var(--destructive-bg-color);
+        color: var(--destructive-fg-color);
+      }
+
+      &:active,
+      &:checked {
+        background-color: color-mix(
+          in srgb,
+          var(--destructive-bg-color) 80%,
+          var(--window-fg-color)
+        );
+        background-image: none;
+        border-color: var(--destructive-bg-color);
+        color: var(--destructive-fg-color);
+      }
+
+      &.flat {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--destructive-color);
+      }
+    }
+  }
+
+  windowcontrols > button {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      background-color: var(--modus-bg-inactive);
+    }
+
+    &:active {
+      background-color: var(--modus-bg-active);
+    }
+  }
+
+  // Popovers and menus
+  popover.background > contents,
+  popover.background > arrow {
+    background-color: var(--popover-bg-color);
+    border-color: var(--modus-border-color);
+    color: var(--popover-fg-color);
+  }
+
+  popover.background > contents separator,
+  separator {
+    background-color: var(--modus-border-color);
+  }
+
+  popover.menu modelbutton {
+    &:hover,
+    &:selected {
+      background-color: var(--modus-bg-inactive);
+      color: var(--popover-fg-color);
+    }
+  }
+
+  // Switches, checks, scales, and progressbars
+  switch {
+    background-color: var(--modus-bg-inactive);
+    border-color: var(--modus-border-color);
+    color: var(--window-fg-color);
+
+    &:checked {
+      background-color: var(--accent-bg-color);
+      border-color: var(--accent-bg-color);
+      color: var(--accent-fg-color);
+    }
+
+    > slider {
+      background-color: var(--view-bg-color);
+      background-image: none;
+      border-color: var(--modus-border-color);
+    }
+  }
+
+  checkbutton > check,
+  checkbutton > radio {
+    background-color: var(--view-bg-color);
+    background-image: none;
+    border-color: var(--modus-border-color);
+
+    &:checked,
+    &:indeterminate {
+      background-color: var(--accent-bg-color);
+      background-image: none;
+      border-color: var(--accent-bg-color);
+      color: var(--accent-fg-color);
+    }
+  }
+
+  progressbar > trough,
+  scale > trough {
+    background-color: var(--modus-bg-inactive);
+    border-color: var(--modus-border-color);
+  }
+
+  progressbar > trough > progress,
+  scale > trough > highlight {
+    background-color: var(--accent-bg-color);
+    border-color: var(--accent-bg-color);
+  }
+
+  scale > trough > slider {
+    background-color: var(--view-bg-color);
+    background-image: none;
+    border-color: var(--modus-border-color);
+
+    &:hover {
+      background-color: var(--modus-bg-dim);
+      background-image: none;
+    }
+
+    &:active {
+      border-color: var(--accent-bg-color);
+    }
+  }
+
+  // Lists, notebooks, and treeviews
+  list {
+    background-color: var(--view-bg-color);
+    border-color: var(--modus-border-color);
+    color: var(--view-fg-color);
+  }
+
+  row:selected {
+    background-color: var(--accent-bg-color);
+    color: var(--accent-fg-color);
+  }
+
+  notebook > header {
+    background-color: var(--window-bg-color);
+    border-color: var(--modus-border-color);
+  }
+
+  columnview.view > header > button,
+  treeview.view > header > button {
+    background-color: var(--view-bg-color);
+    border-color: var(--modus-border-color);
+    color: var(--modus-fg-dim);
+  }
+}

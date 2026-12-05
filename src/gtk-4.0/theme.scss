@@ -1,0 +1,19 @@
+// Modus-Operandi (light) standalone pure GTK 4 theme
+// Automatically switches to Modus-Vivendi under prefers-color-scheme: dark.
+@use '../sass/palette';
+@use '../sass/colors-public';
+@use '../sass/gtk-4.0/variables';
+@use '../sass/gtk-4.0/widgets';
+
+@import url('resource:///org/gtk/libgtk/theme/Default/gtk.css');
+
+@include colors-public.define-colors(palette.$operandi);
+@include variables.root-variables(palette.$operandi);
+@include widgets.modus-vars(palette.$operandi);
+@include widgets.widget-styles;
+
+@media (prefers-color-scheme: dark) {
+  @include colors-public.define-colors(palette.$vivendi);
+  @include variables.root-variables(palette.$vivendi);
+  @include widgets.modus-vars(palette.$vivendi);
+}

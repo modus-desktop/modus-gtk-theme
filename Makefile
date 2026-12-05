@@ -1,6 +1,7 @@
 PREFIX ?= /usr/local
 DESTDIR ?=
 THEMEDIR ?= $(PREFIX)/share/themes
+DATADIR ?= $(PREFIX)/share/modus-gtk-theme
 
 ADW_GTK3_DIR ?= /usr/share/themes
 BUILD_DIR ?= build
@@ -16,14 +17,18 @@ SASS_FILES := $(wildcard $(SRC_DIR)/sass/*.scss \
 
 GTK3_LIGHT := $(BUILD_DIR)/gtk-3.0/gtk.css
 GTK3_DARK := $(BUILD_DIR)/gtk-3.0/gtk-dark.css
-GTK4_LIGHT := $(BUILD_DIR)/gtk-4.0/gtk.css
-GTK4_DARK := $(BUILD_DIR)/gtk-4.0/gtk-dark.css
+GTK4_OVERLAY_LIGHT := $(BUILD_DIR)/gtk-4.0/overlay-gtk.css
+GTK4_OVERLAY_DARK := $(BUILD_DIR)/gtk-4.0/overlay-gtk-dark.css
+GTK4_THEME_LIGHT := $(BUILD_DIR)/gtk-4.0/theme-gtk.css
+GTK4_THEME_DARK := $(BUILD_DIR)/gtk-4.0/theme-gtk-dark.css
 OPERANDI_INDEX := $(BUILD_DIR)/Modus-Operandi/index.theme
 VIVENDI_INDEX := $(BUILD_DIR)/Modus-Vivendi/index.theme
 
 .PHONY: all clean install uninstall
 
-all: $(GTK3_LIGHT) $(GTK3_DARK) $(GTK4_LIGHT) $(GTK4_DARK) \
+all: $(GTK3_LIGHT) $(GTK3_DARK) \
+	$(GTK4_OVERLAY_LIGHT) $(GTK4_OVERLAY_DARK) \
+	$(GTK4_THEME_LIGHT) $(GTK4_THEME_DARK) \
 	$(OPERANDI_INDEX) $(VIVENDI_INDEX)
 
 $(GTK3_LIGHT): $(SRC_DIR)/gtk-3.0/gtk.scss $(SASS_FILES)
@@ -52,12 +57,22 @@ $(GTK3_DARK): $(SRC_DIR)/gtk-3.0/gtk-dark.scss $(SASS_FILES)
 	rm -f "$@.overlay"
 	test -s "$@"
 
-$(GTK4_LIGHT): $(SRC_DIR)/gtk-4.0/gtk.scss $(SASS_FILES)
+$(GTK4_OVERLAY_LIGHT): $(SRC_DIR)/gtk-4.0/gtk.scss $(SASS_FILES)
 	mkdir -p "$(dir $@)"
 	$(SASS) --no-source-map "$<" "$@"
 	test -s "$@"
 
-$(GTK4_DARK): $(SRC_DIR)/gtk-4.0/gtk-dark.scss $(SASS_FILES)
+$(GTK4_OVERLAY_DARK): $(SRC_DIR)/gtk-4.0/gtk-dark.scss $(SASS_FILES)
+	mkdir -p "$(dir $@)"
+	$(SASS) --no-source-map "$<" "$@"
+	test -s "$@"
+
+$(GTK4_THEME_LIGHT): $(SRC_DIR)/gtk-4.0/theme.scss $(SASS_FILES)
+	mkdir -p "$(dir $@)"
+	$(SASS) --no-source-map "$<" "$@"
+	test -s "$@"
+
+$(GTK4_THEME_DARK): $(SRC_DIR)/gtk-4.0/theme-dark.scss $(SASS_FILES)
 	mkdir -p "$(dir $@)"
 	$(SASS) --no-source-map "$<" "$@"
 	test -s "$@"
@@ -77,15 +92,19 @@ $(VIVENDI_INDEX): $(SRC_DIR)/index.theme.in
 		"$<" > "$@"
 
 install: all
+	$(INSTALL) -Dm644 "$(GTK4_OVERLAY_LIGHT)" \
+		"$(DESTDIR)$(DATADIR)/gtk-4.0/gtk.css"
+	$(INSTALL) -Dm644 "$(GTK4_OVERLAY_DARK)" \
+		"$(DESTDIR)$(DATADIR)/gtk-4.0/gtk-dark.css"
 	$(INSTALL) -Dm644 "$(OPERANDI_INDEX)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi/index.theme"
 	$(INSTALL) -Dm644 "$(GTK3_LIGHT)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi/gtk-3.0/gtk.css"
 	$(INSTALL) -Dm644 "$(GTK3_DARK)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi/gtk-3.0/gtk-dark.css"
-	$(INSTALL) -Dm644 "$(GTK4_LIGHT)" \
+	$(INSTALL) -Dm644 "$(GTK4_THEME_LIGHT)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi/gtk-4.0/gtk.css"
-	$(INSTALL) -Dm644 "$(GTK4_DARK)" \
+	$(INSTALL) -Dm644 "$(GTK4_THEME_DARK)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi/gtk-4.0/gtk-dark.css"
 	mkdir -p "$(DESTDIR)$(THEMEDIR)/Modus-Operandi/gtk-3.0/assets"
 	cp -r "$(ADW_GTK3_DIR)/adw-gtk3/gtk-3.0/assets/." \
@@ -94,14 +113,15 @@ install: all
 		"$(DESTDIR)$(THEMEDIR)/Modus-Vivendi/index.theme"
 	$(INSTALL) -Dm644 "$(GTK3_DARK)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Vivendi/gtk-3.0/gtk.css"
-	$(INSTALL) -Dm644 "$(GTK4_DARK)" \
+	$(INSTALL) -Dm644 "$(GTK4_THEME_DARK)" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Vivendi/gtk-4.0/gtk.css"
 	mkdir -p "$(DESTDIR)$(THEMEDIR)/Modus-Vivendi/gtk-3.0/assets"
 	cp -r "$(ADW_GTK3_DIR)/adw-gtk3-dark/gtk-3.0/assets/." \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Vivendi/gtk-3.0/assets/"
 
 uninstall:
-	rm -rf "$(DESTDIR)$(THEMEDIR)/Modus-Operandi" \
+	rm -rf "$(DESTDIR)$(DATADIR)" \
+		"$(DESTDIR)$(THEMEDIR)/Modus-Operandi" \
 		"$(DESTDIR)$(THEMEDIR)/Modus-Vivendi"
 
 clean:
